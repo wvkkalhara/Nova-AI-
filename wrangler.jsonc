@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers: static files only, no server code. The Worker in the dashboard must have this name.
+  "name": "nova-ai",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "not_found_handling": "single-page-application" }
+}
