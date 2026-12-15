@@ -83,6 +83,7 @@
       <button class="btn small" id="shot" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span id="shotLabel">See screen</span></button>
       <button class="btn small" id="newChat" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
       <button class="btn small glow" id="resume" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Resume</button>
+      <button class="btn small" id="alerts" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span id="alertsLabel">Alerts</span></button>
       <button class="btn small" id="lock" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lock</button>
     </div>
 
@@ -100,9 +101,9 @@
     </div>
 
     <form class="composer" id="composer">
-      <button class="btn round mic" id="mic" type="button" aria-label="Speak" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-      <input class="input" id="text" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="Tell your PC what to do" aria-label="Your order">
-      <button class="btn round primary" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      <button class="btn round mic" id="mic" type="button" aria-label="Speak" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <textarea class="input" id="text" rows="1" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="Tell your PC what to do" aria-label="Your order"></textarea>
+      <button class="btn round primary" id="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
     </form>
 
     <div class="shade" id="ask" hidden>

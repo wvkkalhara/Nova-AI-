@@ -26,6 +26,12 @@ Firebase for Google sign-in and for passing messages to the PC.
 
 The PC must be on and unlocked, with Nova running.
 
+## Alerts
+
+Open a PC and press **Alerts** to be told when it needs you (a question or an approval is waiting, a long task has
+ended, a reminder is due), even with this app closed. On iPhone and iPad (iOS 16.4 or newer), first add the page to
+the Home Screen and press **Alerts** there. An alert carries no words: it only says that Nova needs you.
+
 ## How it is protected
 
 - The database rules let only your verified Google account read or write.
