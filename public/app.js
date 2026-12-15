@@ -23,12 +23,16 @@ let drawn = "";            // the PC list as last drawn, so it is not rebuilt (a
 const pending = new Map(); // orders sent but not yet taken by the PC
 let shownLog = new Set();
 let wantShot = false;
+let listening = null;      // speech recognition while the mic is on
 
 // The PC opens /?link=PORT&state=SECRET&name=PC to be linked. Read it once, then clear the address bar.
 const query = new URLSearchParams(location.search);
 let link = null;
 if (/^\d{4,5}$/.test(query.get("link") || "") && /^[\w-]{20,80}$/.test(query.get("state") || "")) {
-  link = { port: Number(query.get("link")), state: query.get("state"), name: (query.get("name") || "This PC").slice(0, 60) };
+  // Nova is a Windows program: a link like this on a phone did not come from it, so it is ignored.
+  if (/Windows NT/.test(navigator.userAgent)) {
+    link = { port: Number(query.get("link")), state: query.get("state"), name: (query.get("name") || "This PC").slice(0, 60) };
+  }
   history.replaceState(null, "", location.pathname);
 }
 
@@ -180,7 +184,14 @@ $("codeForm").addEventListener("submit", async (event) => {
   openControl(id, key);
 });
 
+function stopListening() {
+  if (!listening) return;
+  listening.onresult = null;  // what it was still hearing must not refill the box
+  listening.abort();
+}
+
 function leave() {
+  stopListening();
   stops.forEach((stop) => stop());
   stops = [];
   current = null;
@@ -251,10 +262,14 @@ function renderAsk(ask) {
     : (ask.options || []).map((o) => [o, o]);
   const row = $("askButtons");
   row.replaceChildren();
-  const answer = (value) => {
+  const answer = async (value) => {
     buzz();
     $("ask").hidden = true;
-    order({ kind: "answer", ask: ask.id, value });
+    const mine = current;
+    if (!(await order({ kind: "answer", ask: ask.id, value })) && mine === current) {
+      mine.renderedAsk = null;  // it did not go: bring the question back
+      renderState();
+    }
   };
   for (const [label, value] of choices) {
     const button = el("button", "btn" + (value === "yes" || value === "go" ? " primary" : ""), label);
@@ -333,8 +348,10 @@ async function order(body) {
   }
   try {
     await store.push(path("inbox", mine.id), { e: sealed, at: store.now() });
+    return true;
   } catch (_) {
     bubble("note", "That could not be sent.");
+    return false;
   }
 }
 
@@ -346,6 +363,7 @@ function say(text) {
 }
 $("composer").addEventListener("submit", (event) => {
   event.preventDefault();
+  stopListening();
   const text = $("text").value.trim();
   $("text").value = "";
   say(text);
@@ -410,7 +428,6 @@ $("lock").addEventListener("click", async () => {
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (Recognition) {
   $("mic").hidden = false;
-  let listening = null;
   $("mic").addEventListener("click", () => {
     if (listening) return listening.stop();
     listening = new Recognition();

@@ -127,6 +127,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .status.on { color: var(--good); }
 .tools { display: flex; gap: 8px; flex: none; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .tools .btn { flex: 1 0 auto; justify-content: center; }
+@media (max-width: 379px) { .tools .btn svg { display: none; } }  /* narrow phones: the words alone fit */
 .log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 2px 8px; overscroll-behavior: contain;
   -webkit-mask-image: linear-gradient(transparent, #000 18px); mask-image: linear-gradient(transparent, #000 18px); }
 .empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; padding: 10px; }
@@ -169,6 +170,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .row .btn { flex: 1; min-width: 120px; }
 .row .muted { flex-basis: 100%; }
+.row .composer { flex: 1 1 100%; min-width: 0; }
+.row .composer .btn { flex: none; min-width: 0; }
 
 /* ---------- the PC's screen ---------- */
 .viewer { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 10px; background: rgb(3 4 9 / .96);
