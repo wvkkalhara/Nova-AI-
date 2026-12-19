@@ -38,5 +38,7 @@ export const store = {
   push: (path, value) => push(ref(db, path), value),
   // how far the database's clock is from this device's, so a wrong phone clock does not spoil orders
   clock: (callback) => onValue(ref(db, ".info/serverTimeOffset"), (snapshot) => callback(snapshot.val() || 0)),
+  // true while this phone has a live connection to the database (false with no signal, even if the browser says online)
+  connected: (callback) => onValue(ref(db, ".info/connected"), (snapshot) => callback(snapshot.val() === true)),
   remove: (path) => remove(ref(db, path))
 };
